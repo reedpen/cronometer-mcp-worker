@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+wrangler.local.jsonc
+
+# Secrets
+.dev.vars*
+!.dev.vars.example
+.env*
+
+*.log
+*.zip

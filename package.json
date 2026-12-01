@@ -1,0 +1,39 @@
+{
+  "name": "cronometer-mcp-worker",
+  "version": "1.0.0",
+  "description": "Cronometer MCP server on Cloudflare Workers (TypeScript port of rwestergren/cronometer-api-mcp)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "^0.34.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  },
+  "private": true,
+  "type": "module",
+  "cloudflare": {
+    "bindings": {
+      "CRONOMETER_USERNAME": {
+        "description": "The email address for your Cronometer account."
+      },
+      "CRONOMETER_PASSWORD": {
+        "description": "Your Cronometer password."
+      },
+      "ACCESS_PASSWORD": {
+        "description": "A long random password you'll enter when connecting Claude. Generate one with `openssl rand -base64 32`. Anyone who has it can read and edit your diary."
+      }
+    }
+  }
+}
