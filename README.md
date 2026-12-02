@@ -44,7 +44,10 @@ Nobody can connect until `ACCESS_PASSWORD` is set. New secrets take effect witho
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/reedpen/cronometer-mcp-worker)
 
-The button only works while this repo is public, and it hasn't been tested yet. If it doesn't work, use the steps above. If your account has 2FA, add `CRONOMETER_TOTP_SECRET` to the Worker's secrets afterwards.
+The button copies this repo to your GitHub account, creates the Worker and its KV namespace, and asks for the three required secrets. Two things to know:
+
+- **`ACCESS_PASSWORD` is the password you'll type when you connect Claude.** Make it long and random, and save it in your password manager.
+- **If your account has 2FA,** add `CRONOMETER_TOTP_SECRET` to the Worker's secrets afterwards (**Settings → Variables and Secrets**). The button doesn't ask for it.
 
 ## Connect it to Claude
 
